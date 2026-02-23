@@ -132,6 +132,32 @@ def Addproducts():
 
 
       return jsonify({"message" : "Product added successfully"})
+
+# Print
+# Below is the route for fetching products
+@app.route("/api/get_products")
+def get_products():
+  #  Create a connection to db
+  connection = pymysql.connect(host="localhost",user="root",password="", database="sokogardenonline")
+
+  # Create a cursor
+  cursor = connection.cursor(pymysql.cursors.DictCursor)
+
+  # Structure the query to fetch all the products from the table products_details
+  sql = "SELECT * FROM product_details"
+
+  # Execute the query
+  cursor.execute(sql)
+
+  # Create a variable that will hold the data fetched from the table
+  products = cursor.fetchall()
+
+  return jsonify(products)
+
+
+
+  # return jsonify({"message" : "Get product route accessed"})
+
       
         
          
